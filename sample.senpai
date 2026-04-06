@@ -1,0 +1,19 @@
+begin saga
+awaken chakra as 100
+awaken battle_power as 50
+
+train chakra to chakra + 10
+
+training arc i from 1 to 3 {
+    train chakra to chakra - 5
+}
+
+if chakra fallsBelow 50 {
+    unleash chakra
+}
+
+if battle_power surpasses 80 {
+    unleash battle_power
+}
+
+end saga

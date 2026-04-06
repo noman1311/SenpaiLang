@@ -1,0 +1,10 @@
+# Sample from Project Proposal — SenpaiLang
+begin saga
+awaken chakra as 100
+training arc i from 1 to 2 {
+    train chakra to chakra + 30
+}
+if chakra surpasses 80 {
+    unleash chakra
+}
+end saga

@@ -1,0 +1,10 @@
+begin saga
+awaken chakra as 100
+
+train chakra to chakra  + 10
+
+if chakra fallsBelow 50 {
+    unleash chakra
+}
+
+end saga

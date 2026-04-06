@@ -1,0 +1,5 @@
+begin saga
+awaken power as 100
+awaken result as 0
+train result to divide power by 0
+end saga

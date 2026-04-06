@@ -1,0 +1,38 @@
+# SenpaiLang — Comprehensive Test
+begin saga
+awaken chakra as 100
+awaken power as 40
+awaken result as 0
+
+# Test inverted arithmetic
+train chakra to chakra + 20
+train power to power - 10
+
+# Test combine
+train result to combine chakra and power
+
+# Test loop
+training arc i from 1 to 3 {
+    train chakra to chakra - 5
+}
+
+# Test all conditions
+if chakra surpasses 200 {
+    unleash chakra
+}
+
+if power fallsBelow 10 {
+    unleash power
+}
+
+if chakra approaches 105 {
+    unleash result
+}
+
+# Test divide
+awaken quotient as 0
+train quotient to divide chakra by 10
+
+unleash quotient
+
+end saga

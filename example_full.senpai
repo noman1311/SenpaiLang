@@ -1,0 +1,102 @@
+# ============================================================
+# SenpaiLang v3 — Full Syntax Example
+# Shows: variables, arithmetic, loops, if/else, functions
+# ============================================================
+
+begin saga
+
+# ── 1. Variable declaration (awaken x as <value>) ──────────
+awaken power as 100
+awaken level  as 5
+awaken score  as 0
+
+# ── 2. Assignment (train x to <expr>) ──────────────────────
+train power to power + 10       # power = 110  (1 space = normal +)
+train level to level  - 1       # level = 6    (2 spaces = inverted -, so actually +1? -> level=6)
+                                 # Actually: 2 spaces before - -> inverted -> becomes +
+                                 # level = 5 + 1 = 6
+
+# ── 3. Arithmetic ───────────────────────────────────────────
+# combine a and b   -> a + b
+awaken total as combine power and level
+
+# divide a by N
+awaken half as divide power by 2
+
+# Normal +  (1 space before +)
+awaken xp as score + 50
+
+# Inverted + (2+ spaces before + -> acts as -)
+# awaken tricky as score  + 50    # would give score - 50
+
+# ── 4. Unleash (print) ──────────────────────────────────────
+unleash power
+unleash level
+unleash total
+unleash half
+unleash xp
+
+# ── 5. Loop: training arc ───────────────────────────────────
+# training arc <var> from <N> to <M> { }
+training arc round from 1 to 5 {
+    train score to score + round
+    unleash score
+}
+
+# ── 6. If statement ─────────────────────────────────────────
+# Conditions: surpasses (>), fallsBelow (<), approaches (~=)
+if power surpasses 50 {
+    unleash power
+}
+
+# ── 7. If / else ────────────────────────────────────────────
+if level fallsBelow 3 {
+    train level to level + 10
+    unleash level
+} else {
+    train level to level - 1
+    unleash level
+}
+
+# Inverted condition (2+ spaces before keyword):
+# if x  surpasses y  ->  if x < y   (inverted)
+# if x  fallsBelow y ->  if x > y   (inverted)
+if power  surpasses 200 {
+    # this runs if power < 200 (inverted surpasses)
+    unleash power
+}
+
+# approaches: abs(x - N) <= 1  (within 1 of target)
+if level approaches 5 {
+    unleash level
+}
+
+# ── 8. Void function (technique) ────────────────────────────
+# technique <name> { ... }
+# call <name>
+
+technique greetWarrior {
+    awaken greeting as 999
+    unleash greeting
+}
+
+call greetWarrior
+
+# ── 9. Returning function (technique yields) ────────────────
+# technique <name> yields { ... return_power <expr> }
+# Use the returned value in an expression: awaken x as call <name>
+
+technique computeBonus yields {
+    awaken base as 50
+    awaken bonus as base + 25
+    return_power bonus
+}
+
+awaken myBonus as call computeBonus
+unleash myBonus
+
+# ── 10. Function result used in arithmetic ───────────────────
+awaken grandTotal as combine score and call computeBonus
+unleash grandTotal
+
+end saga
