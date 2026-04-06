@@ -61,32 +61,34 @@ extern int yydebug;
     TRAIN = 262,                   /* TRAIN  */
     TO = 263,                      /* TO  */
     UNLEASH = 264,                 /* UNLEASH  */
-    IF = 265,                      /* IF  */
-    ELSE = 266,                    /* ELSE  */
-    TRAINING_ARC = 267,            /* TRAINING_ARC  */
-    FROM = 268,                    /* FROM  */
-    TECHNIQUE = 269,               /* TECHNIQUE  */
-    YIELDS = 270,                  /* YIELDS  */
-    CALL = 271,                    /* CALL  */
-    RETURN_POWER = 272,            /* RETURN_POWER  */
-    SURPASSES = 273,               /* SURPASSES  */
-    SURPASSES_INV = 274,           /* SURPASSES_INV  */
-    FALLSBELOW = 275,              /* FALLSBELOW  */
-    FALLSBELOW_INV = 276,          /* FALLSBELOW_INV  */
-    APPROACHES = 277,              /* APPROACHES  */
-    APPROACHES_INV = 278,          /* APPROACHES_INV  */
-    COMBINE = 279,                 /* COMBINE  */
-    AND = 280,                     /* AND  */
-    DIVIDE = 281,                  /* DIVIDE  */
-    BY = 282,                      /* BY  */
-    LBRACE = 283,                  /* LBRACE  */
-    RBRACE = 284,                  /* RBRACE  */
-    PLUS = 285,                    /* PLUS  */
-    PLUS_INV = 286,                /* PLUS_INV  */
-    MINUS = 287,                   /* MINUS  */
-    MINUS_INV = 288,               /* MINUS_INV  */
-    NUMBER = 289,                  /* NUMBER  */
-    IDENTIFIER = 290               /* IDENTIFIER  */
+    PROCLAIM = 265,                /* PROCLAIM  */
+    IF = 266,                      /* IF  */
+    ELSE = 267,                    /* ELSE  */
+    TRAINING_ARC = 268,            /* TRAINING_ARC  */
+    FROM = 269,                    /* FROM  */
+    TECHNIQUE = 270,               /* TECHNIQUE  */
+    YIELDS = 271,                  /* YIELDS  */
+    CALL = 272,                    /* CALL  */
+    RETURN_POWER = 273,            /* RETURN_POWER  */
+    SURPASSES = 274,               /* SURPASSES  */
+    SURPASSES_INV = 275,           /* SURPASSES_INV  */
+    FALLSBELOW = 276,              /* FALLSBELOW  */
+    FALLSBELOW_INV = 277,          /* FALLSBELOW_INV  */
+    APPROACHES = 278,              /* APPROACHES  */
+    APPROACHES_INV = 279,          /* APPROACHES_INV  */
+    COMBINE = 280,                 /* COMBINE  */
+    AND = 281,                     /* AND  */
+    DIVIDE = 282,                  /* DIVIDE  */
+    BY = 283,                      /* BY  */
+    LBRACE = 284,                  /* LBRACE  */
+    RBRACE = 285,                  /* RBRACE  */
+    PLUS = 286,                    /* PLUS  */
+    PLUS_INV = 287,                /* PLUS_INV  */
+    MINUS = 288,                   /* MINUS  */
+    MINUS_INV = 289,               /* MINUS_INV  */
+    NUMBER = 290,                  /* NUMBER  */
+    IDENTIFIER = 291,              /* IDENTIFIER  */
+    STRING = 292                   /* STRING  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -101,7 +103,7 @@ union YYSTYPE
     char *sval;
     struct { char s[512]; } expr;
 
-#line 105 "senpai.tab.h"
+#line 107 "senpai.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

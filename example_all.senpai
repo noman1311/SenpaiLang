@@ -6,11 +6,13 @@
 begin saga
 
 # ── 1. Variable declaration (awaken x as <value>) ──────────
+proclaim "=== Declaring variables: power=100, level=5, score=0 ==="
 awaken power as 100
 awaken level  as 5
 awaken score  as 0
 
 # ── 2. Assignment (train x to <expr>) ──────────────────────
+proclaim "=== Updating power (+10) and level (+1 via inversion) ==="
 train power to power + 10       # power = 110  (1 space = normal +)
 train level to level  - 1       # level = 6    (2 spaces = inverted -, so actually +1? -> level=6)
                                  # Actually: 2 spaces before - -> inverted -> becomes +
@@ -18,6 +20,7 @@ train level to level  - 1       # level = 6    (2 spaces = inverted -, so actual
 
 # ── 3. Arithmetic ───────────────────────────────────────────
 # combine a and b   -> a + b
+proclaim "=== Arithmetic: combine, divide, and normal + ==="
 awaken total as combine power and level
 
 # divide a by N
@@ -30,26 +33,34 @@ awaken xp as score + 50
 # awaken tricky as score  + 50    # would give score - 50
 
 # ── 4. Unleash (print) ──────────────────────────────────────
+proclaim "--- power (should be 110) ---"
 unleash power
+proclaim "--- level (should be 6) ---"
 unleash level
+proclaim "--- total = power + level (should be 116) ---"
 unleash total
+proclaim "--- half = power / 2 (should be 55) ---"
 unleash half
+proclaim "--- xp = score + 50 (should be 50) ---"
 unleash xp
 
 # ── 5. Loop: training arc ───────────────────────────────────
 # training arc <var> from <N> to <M> { }
+proclaim "=== Training arc: accumulating score from round 1 to 5 ==="
 training arc round from 1 to 5 {
     train score to score + round
+    proclaim "--- running score ---"
     unleash score
 }
 
 # ── 6. If statement ─────────────────────────────────────────
-# Conditions: surpasses (>), fallsBelow (<), approaches (~=)
+proclaim "=== If check: power surpasses 50? (yes, should print power) ==="
 if power surpasses 50 {
     unleash power
 }
 
 # ── 7. If / else ────────────────────────────────────────────
+proclaim "=== If/else: level fallsBelow 3? (no -> subtract 1, print level) ==="
 if level fallsBelow 3 {
     train level to level + 10
     unleash level
@@ -61,12 +72,14 @@ if level fallsBelow 3 {
 # Inverted condition (2+ spaces before keyword):
 # if x  surpasses y  ->  if x < y   (inverted)
 # if x  fallsBelow y ->  if x > y   (inverted)
+proclaim "=== Inverted surpasses: runs if power < 200 (should print power) ==="
 if power  surpasses 200 {
     # this runs if power < 200 (inverted surpasses)
     unleash power
 }
 
 # approaches: abs(x - N) <= 1  (within 1 of target)
+proclaim "=== Approaches: level within 1 of 5? (should print level if true) ==="
 if level approaches 5 {
     unleash level
 }
@@ -74,7 +87,7 @@ if level approaches 5 {
 # ── 8. Void function (technique) ────────────────────────────
 # technique <name> { ... }
 # call <name>
-
+proclaim "=== Calling void technique: greetWarrior (prints 999) ==="
 technique greetWarrior {
     awaken greeting as 999
     unleash greeting
@@ -85,7 +98,7 @@ call greetWarrior
 # ── 9. Returning function (technique yields) ────────────────
 # technique <name> yields { ... return_power <expr> }
 # Use the returned value in an expression: awaken x as call <name>
-
+proclaim "=== Calling yields technique: computeBonus (returns 50+25=75) ==="
 technique computeBonus yields {
     awaken base as 50
     awaken bonus as base + 25
@@ -93,10 +106,13 @@ technique computeBonus yields {
 }
 
 awaken myBonus as call computeBonus
+proclaim "--- myBonus (should be 75) ---"
 unleash myBonus
 
 # ── 10. Function result used in arithmetic ───────────────────
+proclaim "=== grandTotal = score + computeBonus() ==="
 awaken grandTotal as combine score and call computeBonus
+proclaim "--- grandTotal (score after loop + 75) ---"
 unleash grandTotal
 
 end saga

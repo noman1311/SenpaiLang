@@ -97,6 +97,7 @@ static void func_check(const char *name);
 %token AWAKEN AS
 %token TRAIN TO
 %token UNLEASH
+%token PROCLAIM
 %token IF ELSE
 %token TRAINING_ARC FROM
 %token TECHNIQUE YIELDS CALL RETURN_POWER
@@ -108,6 +109,7 @@ static void func_check(const char *name);
 %token PLUS PLUS_INV MINUS MINUS_INV
 %token <ival> NUMBER
 %token <sval> IDENTIFIER
+%token <sval> STRING
 
 %type <expr> expr
 %type <sval> loop_var
@@ -172,6 +174,7 @@ stmt
     : decl_stmt
     | assign_stmt
     | unleash_stmt
+    | proclaim_stmt
     | if_stmt
     | loop_stmt
     | func_def
@@ -206,6 +209,17 @@ assign_stmt
         {
             sym_check($2);
             EMIT("%s = %s;\n", $2, $4.s);
+            free($2);
+        }
+    ;
+
+/* ------------------------------------------------------------------ */
+/*  proclaim "text"  ->  puts (print a string label)                  */
+/* ------------------------------------------------------------------ */
+proclaim_stmt
+    : PROCLAIM STRING
+        {
+            EMIT("puts(\"%s\");\n", $2);
             free($2);
         }
     ;
@@ -328,7 +342,9 @@ func_def
             func_declare($2, 0);
 
             /* switch emit target to function buffer */
-            active_buf  = fbuf; /* keep pointer-to-array */
+            active_buf  = fbuf;
+            active_pos  = &fpos;
+            active_ilvl = &filvl;
             /* direct write for signature (no indent needed) */
             fpos += snprintf(fbuf + fpos, BUFSZ - fpos, "void %s(void) {\n", $2);
             filvl = 1;
@@ -533,26 +549,27 @@ static void func_check(const char *name) {
 /* ================================================================== */
 void yyerror(const char *s) {
     fprintf(stderr,
-        "\n╔══════════════════════════════════════════════════════╗\n"
-        "║        SenpaiLang — SYNTAX ERROR DETECTED            ║\n"
-        "╠══════════════════════════════════════════════════════╣\n"
-        "║  Line   : %-43d║\n"
-        "║  Reason : %-43s║\n"
-        "╠══════════════════════════════════════════════════════╣\n"
-        "║  Quick hints:                                        ║\n"
-        "║   • Program must start with: begin saga             ║\n"
-        "║   • Program must end with:   end saga               ║\n"
-        "║   • Declare a variable:  awaken x as 10             ║\n"
-        "║   • Assign a variable:   train x to x + 5           ║\n"
-        "║   • Print a variable:    unleash x                  ║\n"
-        "║   • If condition:        if x surpasses 5 { }       ║\n"
-        "║   • If-else:             if x fallsBelow 3 { }      ║\n"
-        "║                              else { }               ║\n"
-        "║   • Loop:  training arc i from 1 to 5 { }          ║\n"
-        "║   • Func:  technique myFunc { }                     ║\n"
-        "║   • Func call:   call myFunc                        ║\n"
-        "║   • Return func: technique f yields { return_power 5 } ║\n"
-        "╚══════════════════════════════════════════════════════╝\n",
+        "\n+------------------------------------------------------+\n"
+        "|        SenpaiLang -- SYNTAX ERROR DETECTED           |\n"
+        "+------------------------------------------------------+\n"
+        "|  Line   : %-43d|\n"
+        "|  Reason : %-43s|\n"
+        "+------------------------------------------------------+\n"
+        "|  Quick hints:                                        |\n"
+        "|   * Program must start with: begin saga             |\n"
+        "|   * Program must end with:   end saga               |\n"
+        "|   * Declare a variable:  awaken x as 10             |\n"
+        "|   * Assign a variable:   train x to x + 5           |\n"
+        "|   * Print a number:      unleash x                  |\n"
+        "|   * Print a label:       proclaim \"text\"            |\n"
+        "|   * If condition:        if x surpasses 5 { }       |\n"
+        "|   * If-else:             if x fallsBelow 3 { }      |\n"
+        "|                              else { }               |\n"
+        "|   * Loop:  training arc i from 1 to 5 { }          |\n"
+        "|   * Func:  technique myFunc { }                     |\n"
+        "|   * Func call:   call myFunc                        |\n"
+        "|   * Return func: technique f yields { return_power 5 } |\n"
+        "+------------------------------------------------------+\n",
         line_num, s);
     exit(1);
 }

@@ -97,6 +97,7 @@ NUMBER  {DIGIT}+
 "as"       { pre_spaces = 0; return AS;        }
 "train"    { pre_spaces = 0; return TRAIN;     }
 "to"       { pre_spaces = 0; return TO;        }
+"proclaim" { pre_spaces = 0; return PROCLAIM;  }
 "unleash"  { pre_spaces = 0; return UNLEASH;   }
 "if"       { pre_spaces = 0; return IF;        }
 "from"     { pre_spaces = 0; return FROM;      }
@@ -110,6 +111,13 @@ NUMBER  {DIGIT}+
 
 {NUMBER}  { yylval.ival = atoi(yytext);    pre_spaces = 0; return NUMBER;     }
 {ID}      { yylval.sval = strdup(yytext);  pre_spaces = 0; return IDENTIFIER; }
+
+"\""[^\"]*"\""  {
+    yytext[yyleng-1] = '\0';
+    yylval.sval = strdup(yytext + 1);
+    pre_spaces = 0;
+    return STRING;
+}
 
 [A-Z][a-zA-Z0-9_]* {
     fprintf(stderr,
