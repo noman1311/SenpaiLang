@@ -1,0 +1,6 @@
+begin saga
+awaken power as 100
+train power to power + 10
+train power to power  + 5
+unleash power
+end saga

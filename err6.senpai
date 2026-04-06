@@ -1,0 +1,18 @@
+begin saga
+
+awaken power as 100
+
+# 1 space = normal +  (result: 110)
+train power to power + 10
+
+# 2 spaces = inverted + which becomes -  (result: 100)
+train power to power  + 10
+
+# 2 spaces before surpasses = inverted (becomes fallsBelow)
+if power  surpasses 90 {
+    unleash power
+}
+
+unleash power
+
+end saga
